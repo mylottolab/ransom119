@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
+import { Menu, Siren, X } from "lucide-react";
 import logoIcon from "@assets/logo_icon_transparent.png";
 import { languageLabels, translate, useLanguage, type Language } from "@/lib/i18n";
 
@@ -17,6 +17,11 @@ export default function Navbar() {
   const { language, setLanguage } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isDarkPage = location === "/" || location === "/nullscan" || location === "/bytedock";
+  const urgentBtn = (extra = "") => (
+    <Link href="/urgent" data-testid="link-nav-urgent" className={cn("inline-flex items-center gap-1.5 rounded-lg bg-[#e0452f] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#c93a25]", extra)}>
+      <Siren className="h-3.5 w-3.5" /> {translate(language, "긴급 신고")}
+    </Link>
+  );
   const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
@@ -100,10 +105,12 @@ export default function Navbar() {
           >
             {translate(language, "보안 상담 문의")}
           </Link>
+          {urgentBtn("-ml-4")}
           {languageSwitcher}
         </nav>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex items-center gap-2.5 lg:hidden">
+          {urgentBtn("px-3 py-2")}
           {languageSwitcher}
           <button
             className={cn(isDarkPage ? "text-white" : "text-gray-800")}
@@ -137,6 +144,13 @@ export default function Navbar() {
               {translate(language, link.label)}
             </Link>
           ))}
+          <Link
+            href="/status"
+            onClick={() => setMobileMenuOpen(false)}
+            className={cn("text-left text-sm font-bold tracking-[0.1em] py-3 px-2 border-b", isDarkPage ? "border-white/10 text-white/85" : "border-gray-100 text-gray-600")}
+          >
+            {translate(language, "신청 진행 조회")}
+          </Link>
           <Link
             href="/#inquiry"
             onClick={() => {

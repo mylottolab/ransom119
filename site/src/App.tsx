@@ -12,6 +12,8 @@ import SolutionsPage from "@/pages/solutions-page";
 import Partnership from "@/pages/partnership";
 import ContactPage from "@/pages/contact-page";
 import TermsPage from "@/pages/terms-page";
+import UrgentPage from "@/pages/urgent";
+import StatusPage from "@/pages/status";
 import PrivacyPage from "@/pages/privacy-page";
 import { LanguageProvider, translate, useLanguage } from "@/lib/i18n";
 
@@ -44,7 +46,7 @@ function PageMetadata() {
     const pages: Record<string, { title: string; description: string }> = {
       "/": {
         title: translate(language, "WAS | 랜섬웨어 전문 대응"),
-        description: translate(language, "AI 기반 랜섬웨어 사전 방어부터 사고 대응, 복구, 대응 컨설팅까지. WAS가 랜섬웨어의 모든 단계를 책임집니다."),
+        description: translate(language, "AI 기반 랜섬웨어 사전 방어부터 사고 대응, 복구, 대응 컨설팅까지. WAS가 랜섬웨어의 모든 단계를 함께합니다."),
       },
       "/nullscan": {
         title: translate(language, "NullScan | AI 기반 랜섬웨어 차단 플랫폼"),
@@ -61,6 +63,14 @@ function PageMetadata() {
       "/bytedock": {
         title: translate(language, "ByteDock | 분산형 Zero-Trust 보안 스토리지"),
         description: translate(language, "분산형 Zero-Trust 스토리지 ByteDock으로 랜섬웨어의 중앙집중식 공격 표적을 제거하세요."),
+      },
+      "/urgent": {
+        title: translate(language, "랜섬119 긴급 신고 | 랜섬웨어 감염 대응"),
+        description: translate(language, "랜섬웨어에 감염됐다면 먼저 네트워크에서 떼어 내고, 랜섬119에 긴급 신고하세요. 담당자가 바로 연락드립니다."),
+      },
+      "/status": {
+        title: translate(language, "신청 진행 조회 | 랜섬119"),
+        description: translate(language, "접수번호와 연락처 끝 4자리로 상담 · 긴급 신고 진행 상황을 확인하세요."),
       },
       "/contact": {
         title: translate(language, "문의하기 | 위브앱솔루션"),
@@ -95,6 +105,8 @@ function Router() {
       <Route path="/newsroom"><Redirect to="/bytedock" replace /></Route>
       <Route path="/newsroom/:id"><Redirect to="/bytedock" replace /></Route>
       <Route path="/contact" component={ContactPage} />
+      <Route path="/urgent" component={UrgentPage} />
+      <Route path="/status" component={StatusPage} />
       <Route path="/terms" component={TermsPage} />
       <Route path="/privacy" component={PrivacyPage} />
       <Route component={NotFound} />

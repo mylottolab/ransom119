@@ -7,6 +7,7 @@ import SecurityContactForm from "@/components/security-contact-form";
 import logoIcon from "@assets/logo_icon_transparent.png";
 import { useEffect, useState, type ReactNode } from "react";
 import { translate, useLanguage } from "@/lib/i18n";
+import { SITE, telHref } from "@/lib/site-config";
 
 const metrics = [
   { value: 99.7, suffix: "%", label: "AI 탐지 정확도", detail: "행동 기반 위협 탐지" },
@@ -42,9 +43,9 @@ function CountMetric({ value, suffix }: { value: number; suffix: string }) {
 }
 
 const serviceCards = [
-  { icon: Radar, index: "01", title: "해킹공격 AI 자동 대응", intro: "공격의 징후를 읽고, 확산 전에 대응합니다.", points: ["공격 감지 즉시 AI 자동 대응", "행동 기반 분석으로 제로데이까지 실시간 차단", "AI 탐지 정확도 99.7%", "20종 공격 벡터 대응"], tone: "blue" },
+  { icon: Radar, index: "01", title: "해킹공격 AI 자동 대응", intro: "공격의 징후를 읽고, 확산 전에 대응합니다.", points: ["공격 감지 즉시 AI 자동 대응", "행동 기반 분석으로 알려지지 않은 공격도 실시간 탐지", "AI 탐지 정확도 99.7%", "20종 공격 벡터 대응"], tone: "blue" },
   { icon: Workflow, index: "02", title: "랜섬웨어 초기 자동 대응 및 복구", intro: "Freeze로 격리하고, Thaw로 업무를 되돌립니다.", points: ["감염 초기 Freeze로 즉시 동결해 피해 확산 차단", "위협 제거 후 Thaw로 다운타임 없이 복원", "디지털 포렌식 침해 분석", "8분 이내 인증서 발급"], tone: "teal" },
-  { icon: FileSearch, index: "03", title: "대응 컨설팅", intro: "기술 대응 이후 필요한 의사결정까지 함께합니다.", points: ["피해 규모 산정 및 증거 보전", "협상 전략과 암호화폐 추적", "KISA·금융감독원 신고 지원", "사이버보험 및 소송 지원", "전문 변호사 네트워크 연계"], tone: "navy" },
+  { icon: FileSearch, index: "03", title: "대응 컨설팅", intro: "기술 대응 이후 필요한 의사결정까지 함께합니다.", points: ["피해 규모 산정 및 증거 보전", "몸값 요구 대응 방향 검토", "KISA·금융감독원 신고 지원", "사이버보험 청구 자료 준비 지원", "필요 시 법률 전문가 안내"], tone: "navy" },
 ];
 
 const products = [
@@ -84,10 +85,11 @@ export default function Home() {
                 {translate(language, "랜섬웨어 공격,")}<br /><span className="text-[#62c9dc]">{translate(language, "탐지부터 대응까지")}</span>
               </motion.h1>
               <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, delay: .18 }} className="mt-6 max-w-[640px] text-base leading-[1.9] text-[#b7c8db] sm:text-lg" data-testid="text-was-hero-subhead">
-                {translate(language, "AI 기반 사전 방어부터 사고 발생 시 대응 컨설팅·협상 전략까지, WAS가 랜섬웨어의 모든 단계를 책임집니다.")}
+                {translate(language, "AI 기반 사전 방어부터 사고 발생 시 초기 대응·복구·대응 컨설팅까지, WAS가 랜섬웨어의 모든 단계를 함께합니다.")}
               </motion.p>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .32 }} className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a href="#inquiry" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2675d5] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(16,103,205,.28)] transition hover:bg-[#3588e9]" data-testid="link-hero-inquiry">{translate(language, "보안 상담 요청")} <ArrowRight className="h-4 w-4" /></a>
+                <Link href="/urgent" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#e0452f] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(224,69,47,.3)] transition hover:bg-[#f0563f]" data-testid="link-hero-urgent"><Siren className="h-4 w-4" /> {translate(language, "지금 감염됐어요 · 긴급 신고")}</Link>
                 <Link href="/nullscan" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.05] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10" data-testid="link-hero-nullscan">{translate(language, "NullScan 플랫폼")} <ChevronRight className="h-4 w-4" /></Link>
               </motion.div>
               <div className="mt-12 flex items-center gap-3 border-t border-white/10 pt-6">
@@ -111,6 +113,13 @@ export default function Home() {
             <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-white/10 px-5 sm:px-8 md:grid-cols-4 md:divide-y-0">
               {metrics.map((metric) => <div key={metric.label} id={`metric-${metric.value}`} className="px-4 py-6 sm:px-6 md:py-7" data-testid={`metric-${metric.value}`}><div className="font-mono text-[clamp(1.4rem,3vw,2rem)] font-bold tracking-tight text-white"><CountMetric value={metric.value} suffix={translate(language, metric.suffix)} /></div><div className="mt-1.5 text-xs font-bold leading-snug text-[#d7e5f2] sm:text-sm">{translate(language, metric.label)}</div><div className="mt-1 text-[10px] text-[#7f9ab5] sm:text-xs">{translate(language, metric.detail)}</div></div>)}
             </div>
+          </div>
+        </section>
+
+        <section className="border-b border-[#f1d3cc] bg-[#fff3f0]" aria-label="emergency">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-3"><span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e0452f] text-white"><Siren className="h-5 w-5" /></span><div><p className="text-[15px] font-extrabold text-[#8f2414]">{translate(language, "지금 감염됐나요? 먼저 감염된 PC를 네트워크에서 떼어 내세요.")}</p><p className="mt-0.5 text-[13px] text-[#9b4a3e]">{translate(language, "랜선을 뽑고 와이파이를 끈 뒤, 돈을 보내기 전에 먼저 상담하세요.")}</p></div></div>
+            <div className="flex shrink-0 flex-wrap gap-2">{SITE.phone && <a href={telHref(SITE.phone)} className="inline-flex items-center gap-2 rounded-lg border border-[#e0452f] px-4 py-2.5 text-sm font-bold text-[#c23a26]">{SITE.phone}</a>}<Link href="/urgent" className="inline-flex items-center gap-2 rounded-lg bg-[#e0452f] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#c93a25]" data-testid="link-strip-urgent">{SITE.hotlineName} {translate(language, "긴급 신고")} <ArrowRight className="h-4 w-4" /></Link></div>
           </div>
         </section>
 
@@ -158,9 +167,9 @@ export default function Home() {
 
         <section className="scroll-mt-24 py-20 sm:py-24" id="response-consulting">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
-            <Reveal><p className="text-[11px] font-extrabold tracking-[.2em] text-[#2671c9]">{translate(language, "CONSULTING & INCIDENT SUPPORT")}</p><h2 className="mt-3 text-3xl font-extrabold tracking-[-.04em] text-[#102744] sm:text-4xl">{translate(language, "사고 이후의")}<br />{translate(language, "복잡한 절차도 함께")}</h2><p className="mt-4 text-sm leading-7 text-[#657a91]">{translate(language, "사고 대응 과정에서 필요한 사실관계 정리와 신고·보험·소송 지원을 연결합니다.")}</p><div className="mt-8 flex items-center gap-3 rounded-lg border border-[#dbe6f0] bg-white p-4"><LifeBuoy className="h-5 w-5 text-[#2474c9]" /><p className="text-xs leading-5 text-[#60758c]">{translate(language, "기술적 대응과 사고 이후 컨설팅을 하나의 흐름으로 연결해, 상황에 맞는 다음 단계를 함께 검토합니다.")}</p></div></Reveal>
+            <Reveal><p className="text-[11px] font-extrabold tracking-[.2em] text-[#2671c9]">{translate(language, "CONSULTING & INCIDENT SUPPORT")}</p><h2 className="mt-3 text-3xl font-extrabold tracking-[-.04em] text-[#102744] sm:text-4xl">{translate(language, "사고 이후의")}<br />{translate(language, "복잡한 절차도 함께")}</h2><p className="mt-4 text-sm leading-7 text-[#657a91]">{translate(language, "사고 대응 과정에서 필요한 사실관계 정리와 신고 · 보험 청구 준비를 돕습니다.")}</p><div className="mt-8 flex items-center gap-3 rounded-lg border border-[#dbe6f0] bg-white p-4"><LifeBuoy className="h-5 w-5 text-[#2474c9]" /><p className="text-xs leading-5 text-[#60758c]">{translate(language, "기술적 대응과 사고 이후 컨설팅을 하나의 흐름으로 연결해, 상황에 맞는 다음 단계를 함께 검토합니다.")}</p></div></Reveal>
             <div className="grid gap-3 sm:grid-cols-2">
-              {[{icon:FileSearch,title:"피해 규모 산정 및 증거 보전",text:"피해 범위를 정리하고, 대응 과정에서 필요한 증거를 보전합니다."},{icon:Fingerprint,title:"협상 전략 수립 및 암호화폐 추적",text:"협상 대응 방향을 검토하고 암호화폐 흐름 추적을 지원합니다."},{icon:ShieldAlert,title:"규제 신고 대응",text:"KISA·개인정보보호법 관련 신고와 금융감독원 보고를 지원합니다."},{icon:BadgeCheck,title:"보험 청구 및 소송 지원",text:"사이버보험 청구 자료 준비와 소송 관련 지원을 제공합니다."},{icon:Handshake,title:"전문 변호사 연계",text:"제휴 변호사 네트워크를 연결해 필요한 절차를 지원합니다."}].map((item,i)=>{const Icon=item.icon;return <Reveal key={item.title} delay={i*.05}><article className="flex gap-4 rounded-xl border border-[#dce5ef] bg-white p-5" data-testid={`card-response-consulting-${i}`}><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf4fb] text-[#246bb3]"><Icon className="h-5 w-5" /></div><div><h3 className="text-sm font-bold text-[#18314e]">{translate(language, item.title)}</h3><p className="mt-2 text-xs leading-5 text-[#6c8096]">{translate(language, item.text)}</p></div></article></Reveal>;})}
+              {[{icon:FileSearch,title:"피해 규모 산정 및 증거 보전",text:"피해 범위를 정리하고, 대응 과정에서 필요한 증거를 보전합니다."},{icon:Fingerprint,title:"몸값 요구 대응 검토",text:"돈을 보내거나 협상하기 전에 위험과 선택지를 함께 검토하고, 수사기관 신고를 돕습니다."},{icon:ShieldAlert,title:"규제 신고 대응",text:"KISA·개인정보보호법 관련 신고와 금융감독원 보고를 지원합니다."},{icon:BadgeCheck,title:"보험 청구 자료 준비",text:"사이버보험 청구에 필요한 사고 경위 · 피해 자료 정리를 돕습니다."},{icon:Handshake,title:"법률 전문가 안내",text:"법적 검토가 필요하면 변호사 상담을 받으실 수 있도록 안내합니다."}].map((item,i)=>{const Icon=item.icon;return <Reveal key={item.title} delay={i*.05}><article className="flex gap-4 rounded-xl border border-[#dce5ef] bg-white p-5" data-testid={`card-response-consulting-${i}`}><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf4fb] text-[#246bb3]"><Icon className="h-5 w-5" /></div><div><h3 className="text-sm font-bold text-[#18314e]">{translate(language, item.title)}</h3><p className="mt-2 text-xs leading-5 text-[#6c8096]">{translate(language, item.text)}</p></div></article></Reveal>;})}
             </div>
           </div>
         </section>

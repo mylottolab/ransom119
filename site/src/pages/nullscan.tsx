@@ -7,6 +7,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import SecurityContactForm from "@/components/security-contact-form";
 import { translate, useLanguage } from "@/lib/i18n";
+import { SITE, telHref } from "@/lib/site-config";
 
 const productSpecs = [
   { icon: Gauge, id: "assessment", name: "NullScan Assessment", eyebrow: "QUANTIFIABLE SECURITY", points: ["DCSM 방법론", "0–100점 정량 스코어링", "취약점 우선순위 로드맵", "경영진 보고서 자동 생성"] },
@@ -24,7 +25,8 @@ const plans = [
   { name: "PROFESSIONAL", price: "월 16,680,000원", description: "AI 방어와 복구 자동화를 함께 운영하는 조직에 권장", recommended: true, features: ["NullScan + NullGuard AI", "Freeze / Thaw 복구", "무제한 nodes", "자동 PII 탐지", "자동화된 컴플라이언스 보고서", "전담 컨설턴트"] },
   { name: "ENTERPRISE", price: "별도협의", description: "전용 인프라와 조직 환경에 맞는 구축이 필요한 기업", features: ["온프레미스 / 하이브리드", "전용 인프라 SLA", "24/7 SOC", "SIEM / SOAR 연동"] },
 ];
-const certifications = ["ISO/IEC 27001", "SOC 2 Type II", "PCI DSS v4.0", "GDPR", "개인정보보호법 준수"];
+// 2026-12-09 포체인스가 실제로 받은 인증만(ISO/IEC 27001 정보보안 · ISO/IEC 27701 개인정보보호) — 다른 표시는 뺐습니다
+const certifications = ["ISO/IEC 27001 정보보안 인증", "ISO/IEC 27701 개인정보보호 인증"];
 const stages = [
   { title: "Watch", desc: "네트워크와 자산을 지속 관찰", icon: Radio },
   { title: "Detect", desc: "행동 기반 이상 징후 식별", icon: ScanEye },
@@ -94,7 +96,7 @@ export default function NullScan() {
                 <a href="#pricing" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2474d0] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3689e8]" data-testid="link-nullscan-pricing">{translate(language, "요금제 확인")} <ArrowRight className="h-4 w-4" /></a>
                 <a href="#nullscan-inquiry" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10" data-testid="link-nullscan-consult">{translate(language, "도입 상담 요청")} <ChevronRight className="h-4 w-4" /></a>
               </div>
-              <div className="mt-10 flex flex-wrap gap-2">{certifications.map((cert, i) => <div key={cert} className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[.045] px-3 py-2 text-[10px] font-semibold tracking-wide text-[#d4e2ef] sm:text-[11px]" data-testid={`badge-certification-${i}`}><BadgeCheck className="h-3.5 w-3.5 text-[#70d4cc]" />{translate(language, cert)}</div>)}</div>
+              <div className="mt-10 flex flex-wrap gap-2">{certifications.map((cert, i) => <div key={cert} className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[.045] px-3 py-2 text-[10px] font-semibold tracking-wide text-[#d4e2ef] sm:text-[11px]" data-testid={`badge-certification-${i}`}><BadgeCheck className="h-3.5 w-3.5 text-[#70d4cc]" />{translate(language, cert)}</div>)}<span className="self-center text-[10px] text-[#8ea6bd] sm:text-[11px]">{translate(language, "4chains Inc. 보유 인증")}</span></div>
             </div>
             <Reveal className="relative mx-auto w-full max-w-[460px]">
               <div className="rounded-2xl border border-white/10 bg-[#102b49]/90 p-5 shadow-[0_30px_80px_rgba(0,0,0,.2)] backdrop-blur sm:p-7">
@@ -133,7 +135,7 @@ export default function NullScan() {
 
         <section className="scroll-mt-24 bg-[#0c213a] py-20 text-white sm:py-24" id="nullscan-inquiry">
           <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr]">
-            <Reveal className="pt-4"><p className="text-[11px] font-bold tracking-[.2em] text-[#79cbd2]">{translate(language, "WEAPP SOLUTION / CUSTOMER SUPPORT")}</p><h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">{translate(language, "NullScan 도입을")}<br />{translate(language, "상담해 보세요")}</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#afc1d2]">{translate(language, "상담 접수와 고객 지원은 위브앱솔루션이 담당합니다. 조직의 환경과 필요한 보안 범위를 알려주세요.")}</p><div className="mt-8 rounded-lg border border-white/10 bg-white/[.04] p-5"><p className="text-[10px] font-bold tracking-[.18em] text-[#80a4bf]">{translate(language, "위브앱솔루션 상담 연락처")}</p><p className="mt-2 text-sm font-semibold text-white">{translate(language, "이메일")} <a className="text-[#8dd9da] hover:text-white" href="mailto:contact@wapphave.online">contact@wapphave.online</a></p></div><Link href="/" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#86d2d5] hover:text-white" data-testid="link-was-home">{translate(language, "WAS 통합 대응 서비스")} <ArrowRight className="h-4 w-4" /></Link></Reveal>
+            <Reveal className="pt-4"><p className="text-[11px] font-bold tracking-[.2em] text-[#79cbd2]">{translate(language, "WEAPP SOLUTION / CUSTOMER SUPPORT")}</p><h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">{translate(language, "NullScan 도입을")}<br />{translate(language, "상담해 보세요")}</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#afc1d2]">{translate(language, "상담 접수와 고객 지원은 위브앱솔루션이 담당합니다. 조직의 환경과 필요한 보안 범위를 알려주세요.")}</p><div className="mt-8 rounded-lg border border-white/10 bg-white/[.04] p-5"><p className="text-[10px] font-bold tracking-[.18em] text-[#80a4bf]">{translate(language, "위브앱솔루션 상담 연락처")}</p>{SITE.email && <p className="mt-2 text-sm font-semibold text-white">{translate(language, "이메일")} <a className="text-[#8dd9da] hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}{SITE.phone && <p className="mt-1 text-sm font-semibold text-white">{translate(language, "전화")} <a className="text-[#8dd9da] hover:text-white" href={telHref(SITE.phone)}>{SITE.phone}</a></p>}<p className="mt-2 text-sm"><Link href="/urgent" className="font-bold text-[#ff9a86] hover:text-white">{translate(language, "지금 감염됐다면 · 긴급 신고")} →</Link></p></div><Link href="/" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#86d2d5] hover:text-white" data-testid="link-was-home">{translate(language, "WAS 통합 대응 서비스")} <ArrowRight className="h-4 w-4" /></Link></Reveal>
             <SecurityContactForm variant="nullscan" />
           </div>
         </section>

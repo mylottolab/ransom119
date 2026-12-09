@@ -2,6 +2,20 @@ import { Link } from "wouter";
 import { useLocation } from "wouter";
 import logoIcon from "@assets/logo_icon_transparent.png";
 import { translate, useLanguage } from "@/lib/i18n";
+import { SITE, telHref } from "@/lib/site-config";
+
+// 2026-12-09 랜섬119: 사업자 정보 · 긴급 신고 · 진행 조회 (값은 lib/site-config.ts)
+function BizInfo({ dark }: { dark: boolean }) {
+  const { language } = useLanguage();
+  const parts = [SITE.company + (SITE.ceo ? ` · ${translate(language, "대표")} ${SITE.ceo}` : ""), SITE.bizNo && `${translate(language, "사업자등록번호")} ${SITE.bizNo}`, SITE.address].filter(Boolean);
+  return (
+    <div className={dark ? "mt-6 text-[11.5px] leading-6 text-slate-500" : "mt-6 text-[11.5px] leading-6 text-gray-500"}>
+      <p>{parts.join(" · ")}</p>
+      <p>{translate(language, "솔루션 공급 · 기술")}: {SITE.supplier} · {translate(language, "NullScan · ByteDock 은 주식회사 포체인스의 제품입니다.")}</p>
+      <p>{translate(language, "제품 수치는 포체인스 공개 자료 기준이며, 귀사 환경에서의 결과는 사전 진단 · 시범 적용(PoC)으로 확인합니다.")}</p>
+    </div>
+  );
+}
 
 export default function Footer() {
   const [location] = useLocation();
@@ -44,7 +58,10 @@ export default function Footer() {
               >
                 {translate(language, "상담 신청")}
               </Link>
-              <a href="mailto:contact@wapphave.online" className="mt-4 block text-xs text-slate-300 hover:text-white">contact@wapphave.online</a>
+              <Link href="/urgent" className="mt-3 inline-flex rounded-lg bg-[#e0452f] px-5 py-3 text-sm font-bold text-white hover:bg-[#c93a25] sm:ml-2">{translate(language, "긴급 신고")}</Link>
+              <Link href="/status" className="mt-4 block text-xs text-slate-300 hover:text-white">{translate(language, "신청 진행 조회")}</Link>
+              {SITE.phone && <a href={telHref(SITE.phone)} className="mt-2 block text-xs text-slate-300 hover:text-white">{SITE.phone}</a>}
+              {SITE.email && <a href={`mailto:${SITE.email}`} className="mt-2 block text-xs text-slate-300 hover:text-white">{SITE.email}</a>}
             </div>
           </div>
           <div className="flex flex-col gap-4 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
@@ -54,6 +71,7 @@ export default function Footer() {
               <Link href="/terms" className="transition-colors hover:text-slate-300">{translate(language, "이용약관")}</Link>
             </div>
           </div>
+          <BizInfo dark />
         </div>
       </footer>
     );
@@ -74,12 +92,8 @@ export default function Footer() {
             <p className="text-gray-500 text-xs tracking-widest uppercase">
               {translate(language, "Intelligence · Innovation · Impact")}
             </p>
-            <a
-              href="mailto:contact@wapphave.online"
-              className="inline-block text-blue-600 font-medium text-sm hover:underline mt-2"
-            >
-              contact@wapphave.online
-            </a>
+            {SITE.email && <a href={`mailto:${SITE.email}`} className="inline-block text-blue-600 font-medium text-sm hover:underline mt-2">{SITE.email}</a>}
+            <div className="flex flex-wrap gap-3 pt-1"><Link href="/urgent" className="text-sm font-bold text-[#d23f2c] hover:underline">{translate(language, "긴급 신고")}</Link><Link href="/status" className="text-sm font-medium text-blue-600 hover:underline">{translate(language, "신청 진행 조회")}</Link></div>
           </div>
 
           <div className="md:col-span-3">
@@ -129,9 +143,9 @@ export default function Footer() {
           <div className="flex gap-6 mt-4 md:mt-0 items-center">
             <Link href="/privacy" className="hover:text-gray-800 transition-colors">{translate(language, "개인정보처리방침")}</Link>
             <Link href="/terms" className="hover:text-gray-800 transition-colors">{translate(language, "이용약관")}</Link>
-            <Link href="/admin" className="hover:text-gray-800 transition-colors text-gray-400">{translate(language, "관리자")}</Link>
           </div>
         </div>
+        <BizInfo dark={false} />
       </div>
     </footer>
   );

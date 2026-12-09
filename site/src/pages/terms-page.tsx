@@ -1,5 +1,6 @@
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import { SITE } from "@/lib/site-config";
 
 const SECTIONS = [
   {
@@ -75,8 +76,8 @@ export default function TermsPage() {
             <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">문의처</p>
             <p className="text-sm text-gray-700 font-medium">위브앱솔루션 (We Have App Solution)</p>
             <p className="text-sm text-gray-500 mt-1">서울 강남구 테헤란로 000, 15층</p>
-            <a href="mailto:contact@wapphave.online" className="text-sm text-blue-600 hover:underline font-medium">
-              contact@wapphave.online
+            <a href={SITE.email ? `mailto:${SITE.email}` : "/contact"} className="text-sm text-blue-600 hover:underline font-medium">
+              {SITE.email || "문의하기"}
             </a>
           </div>
         </div>
