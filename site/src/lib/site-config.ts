@@ -2,13 +2,13 @@
 export const SITE = {
   hotlineName: "랜섬119",
   domain: "ransom119.kr",
-  phone: "",            // 🔴 긴급 신고 대표 전화 (예: "1588-0000") — 비어 있으면 전화 단추를 숨깁니다
-  email: "",            // 🔴 문의 이메일 (예: "help@ransom119.kr") — 비어 있으면 숨깁니다
+  phone: "010-9237-9042", // 긴급 신고 대표 전화 — 기존 앱과 같은 번호
+  email: "weapps.kr@gmail.com", // 문의 이메일 — 기존 앱과 같은 주소
   company: "위브앱솔루션",
   companyEn: "WeApp Solution",
   ceo: "이미화",
-  bizNo: "",            // 🔴 사업자등록번호
-  address: "",          // 🔴 주소
+  bizNo: "206-08-71754",
+  address: "경기도 수원시 권선구 수성로47 10동 501호",
   supplier: "주식회사 포체인스 (4chains Inc.)",
 };
 
