@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="44" y1="28" x2="1135" y2="627" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07172B"/>
+      <stop offset="1" stop-color="#0D2B49"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="96" y1="0" x2="973" y2="577" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4BBCC8"/>
+      <stop offset="1" stop-color="#4F8EE8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 252 -252 0 985 316)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#167AB7" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#167AB7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="630" rx="24" fill="url(#glow)"/>
+  <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M100 0V630M200 0V630M300 0V630M400 0V630M500 0V630M600 0V630M700 0V630M800 0V630M900 0V630M1000 0V630M1100 0V630" stroke="#A9D7F2" stroke-opacity=".055"/>
+  <circle cx="958" cy="316" r="185" stroke="#67D1D2" stroke-opacity=".22"/>
+  <circle cx="958" cy="316" r="146" stroke="#67D1D2" stroke-opacity=".18" stroke-dasharray="5 11"/>
+  <circle cx="958" cy="316" r="108" fill="#10395A" stroke="#69D1D5" stroke-opacity=".38"/>
+  <path d="M958 239L1018 261V310C1018 352 994 383 958 400C922 383 898 352 898 310V261L958 239Z" stroke="url(#accent)" stroke-width="4" fill="#0D2B49"/>
+  <path d="M930 313L950 333L988 290" stroke="#9DE4E0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="72" width="171" height="39" rx="19.5" fill="#173A56" stroke="#72C8D1" stroke-opacity=".32"/>
+  <circle cx="99" cy="91.5" r="5" fill="#58D0BD"/>
+  <text x="115" y="98" fill="#B8D9E8" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">WAS SECURITY</text>
+  <text x="78" y="231" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-2">랜섬웨어 공격,</text>
+  <text x="78" y="307" fill="url(#accent)" font-family="Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-2">탐지부터 대응까지</text>
+  <text x="82" y="368" fill="#C1D1E0" font-family="Arial, sans-serif" font-size="23" font-weight="500">AI 사전 방어 · 사고 대응 · 복구 · 대응 컨설팅</text>
+  <rect x="78" y="425" width="278" height="58" rx="12" fill="#1D71C9"/>
+  <text x="108" y="462" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="19" font-weight="700">WEAPP SOLUTION</text>
+  <text x="78" y="558" fill="#83A0BA" font-family="Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2">WAS · NULLSCAN · CYBER INCIDENT RESPONSE</text>
+</svg>
